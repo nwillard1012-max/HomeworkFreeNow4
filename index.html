@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Homework-Free Now — Student Interest Group</title>
+  <style>
+    :root {
+      --accent:#1e88e5;
+      --muted-light:#666;
+      --bg-light:#f6f7fb;
+      --card-light:#ffffff;
+      --text-light:#111;
+
+      --muted-dark:#aaa;
+      --bg-dark:#0d1117;
+      --card-dark:#161b22;
+      --text-dark:#e6e6e6;
+    }
+
+    *{box-sizing:border-box;transition:background 0.3s,color 0.3s,border 0.3s;}
+    body{
+      font-family:Inter,system-ui,Arial,sans-serif;
+      margin:0;
+      background:var(--bg-dark);
+      color:var(--text-dark);
+    }
+
+    body.light {
+      background:var(--bg-light);
+      color:var(--text-light);
+    }
+
+    header{
+      background:var(--card-dark);
+      padding:28px 20px;
+      border-bottom:1px solid #222;
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+
+    body.light header{
+      background:var(--card-light);
+      border-bottom:1px solid #eee;
+    }
+
+    .container{max-width:980px;margin:0 auto}
+    .brand{display:flex;gap:16px;align-items:center}
+
+    .logo{
+      width:56px;height:56px;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#6dd5ed);
+      display:flex;align-items:center;justify-content:center;
+      color:white;font-weight:700;
+    }
+
+    h1{font-size:20px;margin:0}
+    p.lead{margin:8px 0 0}
+    nav{margin-left:auto;display:flex;align-items:center;gap:12px;}
+    nav a{
+      text-decoration:none;
+      color:var(--accent);
+      font-weight:600;
+    }
+
+    main{padding:28px 16px}
+    .grid{display:grid;grid-template-columns:1fr;gap:18px}
+    @media(min-width:820px){.grid{grid-template-columns:1fr 360px}}
+
+    .card{
+      background:var(--card-dark);
+      padding:18px;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.3);
+    }
+
+    body.light .card{
+      background:var(--card-light);
+      box-shadow:0 6px 18px rgba(17,17,17,0.04);
+    }
+
+    ul{padding-left:18px}
+    .cta{
+      display:inline-block;
+      background:var(--accent);
+      color:white;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    footer{
+      padding:22px 16px;
+      text-align:center;
+      font-size:14px;
+      background:#0b0f14;
+      color:var(--muted-dark);
+    }
+
+    body.light footer{
+      background:#fff;
+      color:var(--muted-light);
+    }
+
+    form{display:grid;gap:10px}
+    input,textarea{
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #333;
+      background:#0f141a;
+      color:#fff;
+      font-size:14px;
+    }
+    body.light input, body.light textarea{
+      background:#fff;
+      border:1px solid #e6e6e6;
+      color:#111;
+    }
+
+    input::placeholder,textarea::placeholder{color:#777}
+    button[type=submit]{
+      background:var(--accent);
+      color:#fff;
+      border:0;
+      padding:10px;
+      border-radius:8px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .ad-box{
+      border-left:4px solid var(--accent);
+      padding-left:12px;
+      margin-bottom:20px;
+      background:#10161c;
+      border-radius:8px;
+    }
+    body.light .ad-box{
+      background:#f9f9f9;
+    }
+
+    video{background:#000;border-radius:12px;margin-top:8px;width:100%;}
+
+    /* toggle button */
+    .toggle-btn{
+      background:none;
+      border:0;
+      cursor:pointer;
+      padding:6px;
+      border-radius:8px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:opacity 0.3s;
+    }
+    .toggle-btn:hover{opacity:0.8;}
+    .toggle-btn img{
+      width:22px;
+      height:22px;
+      display:block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;align-items:center">
+      <div class="brand">
+        <div class="logo">HF</div>
+        <div>
+          <h1>Homework-Free Now</h1>
+          <p class="lead">A student-led interest group working to reduce or replace homework with effective in-class learning.</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#campaigns">Campaigns</a>
+        <a href="#ads">Ads</a>
+        <a href="#contact">Contact</a>
+        <button class="toggle-btn" id="themeToggle" title="Toggle theme">
+          <img id="themeIcon" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f311.svg" alt="moon icon" />
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="about">
+      <h2>Who We Are</h2>
+      <p>Homework-Free Now is a student interest group created by teens who believe homework should be thoughtful, limited, and meaningful — not busywork that harms sleep, mental health, and time for family and extracurricular learning.</p>
+
+      <h3>Mission</h3>
+      <p>To advocate for balanced, research-based homework policies that prioritize learning and well-being.</p>
+
+      <h3>Goals</h3>
+      <ul>
+        <li>Reduce nightly homework to a maximum of 45 minutes.</li>
+        <li>Replace busywork with project-based learning.</li>
+        <li>Promote flexible homework policies for mental health and extracurriculars.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="campaigns">
+      <h2>Sample Campaign: "Homework Less, Learn More"</h2>
+      <p>Plan a campaign at your school to collect data and present it to teachers or the PTA for a pilot homework policy test.</p>
+    </section>
+
+    <section class="card" id="ads">
+      <h2>Independent Expenditure Ad</h2>
+      <div class="ad-box">
+        <p><strong>Description:</strong> A video ad supporting a candidate who wants homework reform.</p>
+        <video controls>
+          <source src="independent-ad.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <p><em>Example Script:</em> “You deserve a school day that teaches you how to learn — not a night full of busywork. Elect Jamie Rivera for School Board. Jamie supports time-limited homework and evidence-based classroom instruction. Paid for by Homework-Free Now.”</p>
+      </div>
+
+      <h2>Issue Ad</h2>
+      <div class="ad-box">
+        <p><strong>Description:</strong> A video ad encouraging people to support the cause of reducing homework.</p>
+        <video controls>
+          <source src="issue-ad.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <p><em>Slogan:</em> “Homework Less. Live More. Learn Better.”</p>
+        <p><em>Example Script:</em> “Too much homework steals sleep, family time, and focus. Join Homework-Free Now — sign the petition to bring smarter homework policies to our district.”</p>
+      </div>
+    </section>
+
+    <section class="card" id="contact">
+      <h2>Contact Us</h2>
+      <form onsubmit="sendMail(event)">
+        <input id="name" placeholder="Your name" required />
+        <input id="school" placeholder="School / Grade (optional)" />
+        <textarea id="message" rows="4" placeholder="Why you want to join" required></textarea>
+        <button type="submit">Send</button>
+      </form>
+      <p>Email: <a href="mailto:homeworkfreenow@example.org" style="color:var(--accent)">homeworkfreenow@example.org</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Homework-Free Now • Student interest group • For educational use</div>
+  </footer>
+
+  <script>
+    function sendMail(e){
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById('name').value);
+      const school = encodeURIComponent(document.getElementById('school').value);
+      const message = encodeURIComponent(document.getElementById('message').value);
+      const subject = encodeURIComponent('Join request from '+(name||'Student'));
+      const body = encodeURIComponent('Name: '+name+'\nSchool/Grade: '+school+'\nMessage: '+message);
+      window.location.href='mailto:homeworkfreenow@example.org?subject='+subject+'&body='+body;
+    }
+
+    const toggleBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const body = document.body;
+
+    const moon = "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f311.svg";
+    const sun = "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/2600.svg";
+
+    function updateIcon(){
+      themeIcon.src = body.classList.contains('light') ? moon : sun;
+      themeIcon.alt = body.classList.contains('light') ? "moon icon" : "sun icon";
+    }
+
+    toggleBtn.addEventListener('click',()=>{
+      body.classList.toggle('light');
+      updateIcon();
+      localStorage.setItem('theme', body.classList.contains('light') ? 'light' : 'dark');
+    });
+
+    const saved = localStorage.getItem('theme');
+    if(saved === 'light') body.classList.add('light');
+    updateIcon();
+  </script>
+</body>
+</html>
